@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribuidora Lima | Descartáveis</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a8f;
+    --blue-mid: #1e4bd8;
+    --blue-light: #3a6be4;
+    --red: #d42b2b;
+    --red-light: #ff3c3c;
+    --white: #ffffff;
+    --gray-light: #f4f6fb;
+    --gray: #8a95a5;
+    --gold: #f0c040;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo .diamond {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #1e4bd8, #0a1628);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(30,75,216,0.5);
+  }
+
+  .nav-logo .diamond span {
+    transform: rotate(-45deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: -1px;
+    color: #fff;
+  }
+
+  .nav-logo h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .nav-logo h2 span { color: var(--red-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--red-light);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--red);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--red-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(30,75,216,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,43,43,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0d1f45 50%, #0a1628 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(30,75,216,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,75,216,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .shape-1 {
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: rgba(30,75,216,0.08);
+    border-radius: 50%;
+    border: 1px solid rgba(30,75,216,0.15);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .shape-2 {
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 350px; height: 350px;
+    background: rgba(212,43,43,0.06);
+    border-radius: 50%;
+    border: 1px solid rgba(212,43,43,0.1);
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  .shape-diamond {
+    position: absolute;
+    top: 20%; right: 8%;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, rgba(30,75,216,0.2), rgba(30,75,216,0.05));
+    border: 1px solid rgba(30,75,216,0.3);
+    border-radius: 16px;
+    transform: rotate(45deg);
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(405deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(30,75,216,0.15);
+    border: 1px solid rgba(30,75,216,0.3);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7aa8ff;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 88px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--red-light); }
+  .hero-title .blue-accent { color: #7aa8ff; }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(212,43,43,0.4);
+  }
+
+  .btn-primary:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(212,43,43,0.5);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-item { text-align: left; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-number span { color: var(--red-light); }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Hero Right - Logo showcase */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .logo-showcase {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, rgba(20,40,90,0.8), rgba(10,22,40,0.9));
+    border: 1px solid rgba(30,75,216,0.2);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 40px 80px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(30,75,216,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .logo-showcase::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(30,75,216,0.08) 0%, transparent 60%);
+  }
+
+  .logo-diamond-large {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, #1e4bd8, #0a2070);
+    border-radius: 20px;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 20px 60px rgba(30,75,216,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    position: relative;
+  }
+
+  .logo-diamond-large::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .logo-diamond-large span {
+    transform: rotate(-45deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: -2px;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+
+  .logo-text-large {
+    text-align: center;
+  }
+
+  .logo-text-large .dist {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  .logo-text-large .lima {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 6px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 28px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--red-light);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ===== SOBRE ===== */
+  #sobre {
+    background: linear-gradient(180deg, #0a1628 0%, #0d1f45 50%, #0a1628 100%);
+    position: relative;
+  }
+
+  .sobre-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .sobre-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    background: rgba(30,75,216,0.1);
+    border-color: rgba(30,75,216,0.3);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .feature-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+
+  .sobre-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .address-card {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(20,40,90,0.9), rgba(10,22,40,0.95));
+    border: 1px solid rgba(30,75,216,0.2);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+
+  .address-icon {
+    width: 64px; height: 64px;
+    background: rgba(212,43,43,0.15);
+    border: 1px solid rgba(212,43,43,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+  }
+
+  .address-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .address-card p {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .address-card .city {
+    font-size: 13px;
+    color: #7aa8ff;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ===== CATEGORIAS ===== */
+  #categorias {
+    background: #080f1e;
+  }
+
+  .cat-header {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cat-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .cat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30,75,216,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .cat-card:hover::before { opacity: 1; }
+
+  .cat-card:hover {
+    border-color: rgba(30,75,216,0.4);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(30,75,216,0.2);
+  }
+
+  .cat-card.red-hover:hover {
+    border-color: rgba(212,43,43,0.4);
+    box-shadow: 0 20px 60px rgba(212,43,43,0.15);
+  }
+
+  .cat-card.red-hover::before {
+    background: linear-gradient(135deg, rgba(212,43,43,0.1), transparent);
+  }
+
+  .cat-emoji {
+    font-size: 52px;
+    display: block;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cat-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cat-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 14px;
+    background: rgba(30,75,216,0.15);
+    border: 1px solid rgba(30,75,216,0.25);
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #7aa8ff;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HORÁRIOS ===== */
+  #horarios {
+    background: linear-gradient(180deg, #080f1e 0%, #0d1f45 50%, #080f1e 100%);
+  }
+
+  .horarios-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .schedule-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sched-card {
+    background: linear-gradient(135deg, rgba(20,40,90,0.8), rgba(10,22,40,0.9));
+    border: 1px solid rgba(30,75,216,0.2);
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.3s;
+  }
+
+  .sched-card:hover {
+    border-color: rgba(30,75,216,0.4);
+    box-shadow: 0 12px 40px rgba(30,75,216,0.15);
+  }
+
+  .sched-day {
+    min-width: 100px;
+  }
+
+  .sched-day .day-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sched-day .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .sched-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .sched-times {
+    flex: 1;
+  }
+
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .time-row:last-child { margin-bottom: 0; }
+
+  .time-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red-light);
+    flex-shrink: 0;
+  }
+
+  .time-range {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+
+  .closed-card {
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.05);
+  }
+
+  .closed-card .day-name { color: rgba(255,255,255,0.3); }
+
+  .closed-badge {
+    background: rgba(212,43,43,0.1);
+    border: 1px solid rgba(212,43,43,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ff6b6b;
+    text-transform: uppercase;
+  }
+
+  /* WhatsApp floating */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 999;
+    width: 60px; height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.5);
+  }
+
+  .whatsapp-float svg {
+    width: 32px; height: 32px;
+    fill: white;
+  }
+
+  /* ===== CONTATO ===== */
+  #contato {
+    background: #0a1628;
+  }
+
+  .contato-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contato-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .info-icon {
+    width: 48px; height: 48px;
+    background: rgba(30,75,216,0.1);
+    border: 1px solid rgba(30,75,216,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .info-text .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .info-text .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 48px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .contact-form p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.2);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(30,75,216,0.5);
+    background: rgba(30,75,216,0.05);
+  }
+
+  .form-group textarea { height: 100px; resize: none; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 8px 30px rgba(212,43,43,0.3);
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060d1a;
+    padding: 48px 5%;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.6;
+  }
+
+  .footer-copy strong { color: rgba(255,255,255,0.6); }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 900px) {
+    .hero-content,
+    .sobre-grid,
+    .horarios-wrap,
+    .contato-wrap { grid-template-columns: 1fr; gap: 40px; }
+
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+
+    .cat-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+
+    .nav-links { display: none; }
+
+    .hero-title { font-size: 52px; }
+
+    .hero-right { display: none; }
+
+    .sobre-features { grid-template-columns: 1fr; }
+
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    section { padding: 72px 5%; }
+    .hero-buttons { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/5598987477171" class="whatsapp-float" title="Fale conosco" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<nav>
+  <div class="nav-logo">
+    <div class="diamond"><span>DL</span></div>
+    <h2>DISTRIBUIDORA <span>LIMA</span></h2>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#categorias">Produtos</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-shapes">
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+    <div class="shape-diamond"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">✦ Distribuidora de Descartáveis</div>
+      <h1 class="hero-title">
+        QUALIDADE<br>
+        <span class="accent">E VARIEDADE</span><br>
+        <span class="blue-accent">QUE SERVE</span><br>
+        VOCÊ MELHOR
+      </h1>
+      <p class="hero-sub">
+        A Distribuidora Lima oferece descartáveis de alta qualidade para empresas, restaurantes, eventos e muito mais. Atendemos Viana-MA e região com agilidade e confiança.
+      </p>
+      <div class="hero-buttons">
+        <a href="#categorias" class="btn-primary">Ver Produtos</a>
+        <a href="#contato" class="btn-secondary">Falar Conosco</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">+<span>500</span></div>
+          <div class="stat-label">Clientes Ativos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+<span>100</span></div>
+          <div class="stat-label">Produtos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number"><span>5</span>★</div>
+          <div class="stat-label">Avaliação</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="logo-showcase">
+        <div class="logo-diamond-large"><span>DL</span></div>
+        <div class="logo-text-large">
+          <span class="dist">Distribuidora</span>
+          <span class="lima">LIMA</span>
+        </div>
+        <div class="logo-tagline">Viana — Maranhão</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="reveal">
+      <div class="section-label">Quem Somos</div>
+      <h2 class="section-title">REFERÊNCIA EM DESCARTÁVEIS NA REGIÃO</h2>
+      <p class="section-sub">
+        Há anos a Distribuidora Lima atende clientes em Viana e toda a região com produtos descartáveis de alta qualidade, variedade de marcas e preços competitivos.
+      </p>
+      <div class="sobre-features">
+        <div class="feature-card">
+          <span class="feature-icon">🏷️</span>
+          <div class="feature-title">Melhores Preços</div>
+          <div class="feature-desc">Trabalhamos com os melhores preços do mercado regional.</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📦</span>
+          <div class="feature-title">Estoque Amplo</div>
+          <div class="feature-desc">Grande variedade de produtos sempre disponíveis.</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🤝</span>
+          <div class="feature-title">Atendimento</div>
+          <div class="feature-desc">Equipe dedicada e pronta para ajudar cada cliente.</div>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🚚</span>
+          <div class="feature-title">Entrega Rápida</div>
+          <div class="feature-desc">Entregamos com agilidade para a sua comodidade.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-visual reveal">
+      <div class="address-card">
+        <div class="address-icon">📍</div>
+        <h3>Nosso Endereço</h3>
+        <p>Rua Antônio Serafim,<br>nº 649, Bairro Barreirinha</p>
+        <span class="city">Viana — Maranhão</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categorias">
+  <div class="cat-header reveal">
+    <div>
+      <div class="section-label">Nossos Produtos</div>
+      <h2 class="section-title">CATEGORIAS EM DESTAQUE</h2>
+    </div>
+    <p style="font-size:13px; color:rgba(255,255,255,0.4); max-width:300px; text-align:right;">
+      Conheça as principais categorias de descartáveis que trabalhamos
+    </p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card reveal">
+      <span class="cat-emoji">🥤</span>
+      <div class="cat-name">Copos e Xícaras</div>
+      <p class="cat-desc">Copos descartáveis de todos os tamanhos para água, suco, café e mais.</p>
+      <span class="cat-tag">Varejo & Atacado</span>
+    </div>
+    <div class="cat-card red-hover reveal">
+      <span class="cat-emoji">🍽️</span>
+      <div class="cat-name">Pratos e Bandejas</div>
+      <p class="cat-desc">Pratos e bandejas descartáveis ideais para festas, eventos e estabelecimentos.</p>
+      <span class="cat-tag">Alta Qualidade</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-emoji">🥄</span>
+      <div class="cat-name">Talheres</div>
+      <p class="cat-desc">Garfos, facas, colheres e kits completos descartáveis para todas as ocasiões.</p>
+      <span class="cat-tag">Vários Modelos</span>
+    </div>
+    <div class="cat-card red-hover reveal">
+      <span class="cat-emoji">🛍️</span>
+      <div class="cat-name">Sacolas e Sacos</div>
+      <p class="cat-desc">Sacolas plásticas, sacos de lixo e embalagens para todos os fins.</p>
+      <span class="cat-tag">Todos os Tamanhos</span>
+    </div>
+    <div class="cat-card reveal">
+      <span class="cat-emoji">🧻</span>
+      <div class="cat-name">Papel e Higiene</div>
+      <p class="cat-desc">Papel toalha, guardanapos, papel higiênico e produtos de limpeza descartáveis.</p>
+      <span class="cat-tag">Atacarejo</span>
+    </div>
+    <div class="cat-card red-hover reveal">
+      <span class="cat-emoji">📦</span>
+      <div class="cat-name">Embalagens</div>
+      <p class="cat-desc">Marmitas, caixas, potes e embalagens para delivery e food service.</p>
+      <span class="cat-tag">Food Service</span>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="horarios-wrap">
+    <div class="reveal">
+      <div class="section-label">Funcionamento</div>
+      <h2 class="section-title">QUANDO ESTAMOS ABERTOS</h2>
+      <p class="section-sub">
+        Confira abaixo nossos horários de atendimento. Estamos prontos para recebê-lo de segunda a sábado!
+      </p>
+    </div>
+    <div class="schedule-cards reveal">
+      <div class="sched-card">
+        <div class="sched-day">
+          <div class="day-label">Período</div>
+          <div class="day-name">SEG — SEX</div>
+        </div>
+        <div class="sched-divider"></div>
+        <div class="sched-times">
+          <div class="time-row">
+            <div class="time-dot"></div>
+            <div class="time-range">07:30 — 12:00</div>
+          </div>
+          <div class="time-row">
+            <div class="time-dot"></div>
+            <div class="time-range">14:00 — 18:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="sched-card">
+        <div class="sched-day">
+          <div class="day-label">Período</div>
+          <div class="day-name">SÁBADO</div>
+        </div>
+        <div class="sched-divider"></div>
+        <div class="sched-times">
+          <div class="time-row">
+            <div class="time-dot"></div>
+            <div class="time-range">07:30 — 12:00</div>
+          </div>
+          <div class="time-row">
+            <div class="time-dot"></div>
+            <div class="time-range">14:00 — 17:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="sched-card closed-card">
+        <div class="sched-day">
+          <div class="day-label">Período</div>
+          <div class="day-name">DOMINGO</div>
+        </div>
+        <div class="sched-divider"></div>
+        <div class="sched-times">
+          <span class="closed-badge">🔴 Fechado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="contato-wrap">
+    <div class="reveal">
+      <div class="section-label">Entre em Contato</div>
+      <h2 class="section-title">FALE COM A GENTE</h2>
+      <div class="contato-info">
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <div class="label">Telefone</div>
+            <div class="value">(98) 98747-7171</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <div class="label">Endereço</div>
+            <div class="value">Rua Antônio Serafim, 649, Barreirinha, Viana-MA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Envie uma mensagem</h3>
+      <p>Retornaremos o mais breve possível.</p>
+      <form>
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="Como podemos ajudar?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Enviar via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">
+      © 2026 <strong>Distribuidora Lima</strong>. Todos os direitos reservados.
+    </div>
+    <div class="nav-logo" style="opacity: 0.5; scale: 0.8;">
+      <div class="diamond"><span>DL</span></div>
+      <h2 style="font-size: 16px;">DISTRIBUIDORA <span>LIMA</span></h2>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animação de revelação ao scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
