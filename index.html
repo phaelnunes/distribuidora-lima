@@ -3,31 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Distribuidora Lima | Descartáveis</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<title>Distribuidora Lima | Descartáveis de Qualidade — Viana, MA</title>
+<meta name="description" content="A maior distribuidora de descartáveis de Viana-MA. Copos, pratos, talheres, embalagens, sacolas e muito mais com os melhores preços da região.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0a1628;
+    --navy: #04080f;
+    --deep: #060c18;
     --blue: #1a3a8f;
     --blue-mid: #1e4bd8;
-    --blue-light: #3a6be4;
-    --red: #d42b2b;
-    --red-light: #ff3c3c;
+    --blue-light: #4a7fff;
+    --red: #c8232b;
+    --red-light: #ff3c45;
     --white: #ffffff;
-    --gray-light: #f4f6fb;
-    --gray: #8a95a5;
+    --gray: #94a3b8;
     --gold: #f0c040;
+    --cyan: #00d4ff;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Outfit', sans-serif;
     background: var(--navy);
     color: var(--white);
     overflow-x: hidden;
+  }
+
+  /* ===== CANVAS BACKGROUND ===== */
+  #bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== CURSOR GLOW ===== */
+  .cursor-glow {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,75,216,0.07) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.1s linear;
   }
 
   /* ===== NAVBAR ===== */
@@ -40,87 +62,98 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(10, 22, 40, 0.92);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    background: rgba(4,8,15,0.85);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.4s;
   }
 
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  nav.scrolled {
+    background: rgba(4,8,15,0.97);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
   }
+
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 
   .nav-logo .diamond {
-    width: 42px; height: 42px;
+    width: 40px; height: 40px;
     background: linear-gradient(135deg, #1e4bd8, #0a1628);
-    border: 2px solid rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(100,150,255,0.3);
     border-radius: 8px;
     transform: rotate(45deg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 20px rgba(30,75,216,0.5);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 20px rgba(30,75,216,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-logo .diamond::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+    animation: shine 4s infinite;
+  }
+
+  @keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%); }
+    30%, 100% { transform: translateX(100%) translateY(100%); }
   }
 
   .nav-logo .diamond span {
     transform: rotate(-45deg);
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    letter-spacing: -1px;
+    font-size: 16px;
     color: #fff;
   }
 
   .nav-logo h2 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 2px;
+    font-size: 20px;
+    letter-spacing: 2.5px;
     color: var(--white);
   }
-
   .nav-logo h2 span { color: var(--red-light); }
 
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
 
   .nav-links a {
     text-decoration: none;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255,255,255,0.6);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     transition: color 0.3s;
     position: relative;
+    padding-bottom: 2px;
   }
 
   .nav-links a::after {
     content: '';
     position: absolute;
-    bottom: -4px; left: 0;
-    width: 0; height: 2px;
-    background: var(--red-light);
-    transition: width 0.3s;
+    bottom: -2px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--cyan);
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .nav-links a:hover { color: #fff; }
   .nav-links a:hover::after { width: 100%; }
 
   .nav-cta {
-    background: var(--red);
+    background: linear-gradient(135deg, var(--red), #a01820) !important;
     color: #fff !important;
-    padding: 10px 22px;
-    border-radius: 4px;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
     font-size: 11px !important;
     font-weight: 700 !important;
     letter-spacing: 1px !important;
-    transition: background 0.3s !important;
+    box-shadow: 0 4px 20px rgba(200,35,43,0.35) !important;
+    transition: all 0.3s !important;
   }
-
-  .nav-cta:hover { background: var(--red-light) !important; }
+  .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 30px rgba(200,35,43,0.5) !important; }
   .nav-cta::after { display: none !important; }
 
   /* ===== HERO ===== */
@@ -130,83 +163,28 @@
     display: flex;
     align-items: center;
     overflow: hidden;
+    z-index: 2;
   }
 
-  .hero-bg {
+  .hero-mesh {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(30,75,216,0.18) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,43,43,0.12) 0%, transparent 50%),
-      linear-gradient(160deg, #0a1628 0%, #0d1f45 50%, #0a1628 100%);
+      radial-gradient(ellipse 70% 90% at 80% 40%, rgba(30,75,216,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 70%, rgba(200,35,43,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 50% 10%, rgba(0,212,255,0.05) 0%, transparent 50%);
   }
 
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(30,75,216,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(30,75,216,0.06) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  .hero-shapes {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .shape-1 {
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 500px; height: 500px;
-    background: rgba(30,75,216,0.08);
-    border-radius: 50%;
-    border: 1px solid rgba(30,75,216,0.15);
-    animation: float 8s ease-in-out infinite;
-  }
-
-  .shape-2 {
-    position: absolute;
-    bottom: -100px; left: -60px;
-    width: 350px; height: 350px;
-    background: rgba(212,43,43,0.06);
-    border-radius: 50%;
-    border: 1px solid rgba(212,43,43,0.1);
-    animation: float 10s ease-in-out infinite reverse;
-  }
-
-  .shape-diamond {
-    position: absolute;
-    top: 20%; right: 8%;
-    width: 120px; height: 120px;
-    background: linear-gradient(135deg, rgba(30,75,216,0.2), rgba(30,75,216,0.05));
-    border: 1px solid rgba(30,75,216,0.3);
-    border-radius: 16px;
-    transform: rotate(45deg);
-    animation: spin-slow 20s linear infinite;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-30px); }
-  }
-
-  @keyframes spin-slow {
-    from { transform: rotate(45deg); }
-    to { transform: rotate(405deg); }
-  }
-
+  /* Partículas animadas via canvas */
   .hero-content {
     position: relative;
     z-index: 10;
     width: 90%;
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     padding-top: 72px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 0.9fr;
     gap: 60px;
     align-items: center;
   }
@@ -214,51 +192,51 @@
   .hero-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    background: rgba(30,75,216,0.15);
-    border: 1px solid rgba(30,75,216,0.3);
+    gap: 10px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
     border-radius: 100px;
-    padding: 8px 18px;
-    font-size: 11px;
+    padding: 8px 20px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #7aa8ff;
+    color: var(--cyan);
     margin-bottom: 28px;
     animation: fadeUp 0.8s ease both;
   }
 
-  .hero-badge::before {
-    content: '';
+  .hero-badge .dot {
     width: 6px; height: 6px;
-    background: var(--red-light);
+    background: var(--cyan);
     border-radius: 50%;
-    animation: pulse 2s infinite;
+    animation: pulse-cyan 2s infinite;
+    flex-shrink: 0;
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.5); }
+  @keyframes pulse-cyan {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,255,0.4); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,212,255,0); }
   }
 
   .hero-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(56px, 7vw, 88px);
-    line-height: 0.92;
-    letter-spacing: 2px;
-    margin-bottom: 24px;
+    font-size: clamp(60px, 8vw, 108px);
+    line-height: 0.88;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
     animation: fadeUp 0.8s 0.1s ease both;
   }
 
-  .hero-title .accent { color: var(--red-light); }
-  .hero-title .blue-accent { color: #7aa8ff; }
+  .hero-title .line-red { color: var(--red-light); }
+  .hero-title .line-cyan { color: var(--cyan); }
 
   .hero-sub {
     font-size: 15px;
     font-weight: 400;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.8;
-    max-width: 480px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.9;
+    max-width: 500px;
     margin-bottom: 40px;
     animation: fadeUp 0.8s 0.2s ease both;
   }
@@ -267,53 +245,64 @@
     display: flex;
     gap: 16px;
     animation: fadeUp 0.8s 0.3s ease both;
+    flex-wrap: wrap;
   }
 
   .btn-primary {
-    background: var(--red);
+    background: linear-gradient(135deg, var(--red), #a01820);
     color: #fff;
-    padding: 16px 32px;
-    border-radius: 6px;
-    font-size: 13px;
+    padding: 16px 36px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     text-decoration: none;
     transition: all 0.3s;
-    box-shadow: 0 8px 30px rgba(212,43,43,0.4);
+    box-shadow: 0 8px 30px rgba(200,35,43,0.4);
+    position: relative;
+    overflow: hidden;
   }
 
-  .btn-primary:hover {
-    background: var(--red-light);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(212,43,43,0.5);
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s;
   }
+
+  .btn-primary:hover::after { left: 100%; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(200,35,43,0.5); }
 
   .btn-secondary {
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.05);
     color: #fff;
     padding: 16px 32px;
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.12);
     transition: all 0.3s;
   }
 
   .btn-secondary:hover {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(0,212,255,0.3);
+    color: var(--cyan);
+    transform: translateY(-3px);
   }
 
   .hero-stats {
     display: flex;
     gap: 40px;
-    margin-top: 48px;
+    margin-top: 52px;
     padding-top: 40px;
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.07);
     animation: fadeUp 0.8s 0.4s ease both;
   }
 
@@ -321,7 +310,7 @@
 
   .stat-number {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 40px;
+    font-size: 44px;
     color: #fff;
     line-height: 1;
   }
@@ -329,112 +318,159 @@
   .stat-number span { color: var(--red-light); }
 
   .stat-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: rgba(255,255,255,0.4);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.35);
     text-transform: uppercase;
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
-  /* Hero Right - Logo showcase */
+  /* Hero Right — 3D Card */
   .hero-right {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    animation: fadeUp 0.8s 0.2s ease both;
+    animation: fadeUp 0.9s 0.25s ease both;
+    perspective: 1200px;
   }
 
-  .logo-showcase {
+  .hero-card-3d {
     width: 100%;
     max-width: 420px;
-    aspect-ratio: 1;
-    background: linear-gradient(135deg, rgba(20,40,90,0.8), rgba(10,22,40,0.9));
-    border: 1px solid rgba(30,75,216,0.2);
-    border-radius: 24px;
+    aspect-ratio: 0.85;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: card-float 6s ease-in-out infinite;
+  }
+
+  @keyframes card-float {
+    0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0); }
+    50% { transform: rotateY(4deg) rotateX(-2deg) translateY(-16px); }
+  }
+
+  .card-face {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(15,30,70,0.95), rgba(6,12,24,0.98));
+    border: 1px solid rgba(30,75,216,0.25);
+    border-radius: 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
+    padding: 40px;
     position: relative;
     overflow: hidden;
     box-shadow:
-      0 40px 80px rgba(0,0,0,0.5),
+      0 50px 100px rgba(0,0,0,0.6),
       0 0 0 1px rgba(30,75,216,0.1),
-      inset 0 1px 0 rgba(255,255,255,0.05);
+      inset 0 1px 0 rgba(255,255,255,0.05),
+      0 0 80px rgba(30,75,216,0.08);
   }
 
-  .logo-showcase::before {
+  .card-face::before {
     content: '';
     position: absolute;
-    top: -50%; left: -50%;
-    width: 200%; height: 200%;
-    background: radial-gradient(ellipse at center, rgba(30,75,216,0.08) 0%, transparent 60%);
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.4), transparent);
   }
 
-  .logo-diamond-large {
-    width: 120px; height: 120px;
-    background: linear-gradient(135deg, #1e4bd8, #0a2070);
+  .card-face::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(30,75,216,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .card-glow-bot {
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(200,35,43,0.08), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .logo-diamond-xl {
+    width: 110px; height: 110px;
+    background: linear-gradient(135deg, #1e4bd8 0%, #0a1040 100%);
     border-radius: 20px;
     transform: rotate(45deg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     box-shadow:
       0 20px 60px rgba(30,75,216,0.5),
-      inset 0 1px 0 rgba(255,255,255,0.15);
+      inset 0 1px 0 rgba(255,255,255,0.15),
+      0 0 40px rgba(30,75,216,0.3);
     position: relative;
+    z-index: 1;
   }
 
-  .logo-diamond-large::after {
-    content: '';
-    position: absolute;
-    inset: 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .logo-diamond-large span {
+  .logo-diamond-xl span {
     transform: rotate(-45deg);
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 52px;
-    letter-spacing: -2px;
+    font-size: 48px;
     color: #fff;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    letter-spacing: -2px;
   }
 
-  .logo-text-large {
+  .card-brand {
     text-align: center;
+    position: relative;
+    z-index: 1;
   }
 
-  .logo-text-large .dist {
+  .card-brand .dist-label {
     display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 5px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.35);
     text-transform: uppercase;
+    margin-bottom: 4px;
   }
 
-  .logo-text-large .lima {
+  .card-brand .lima-label {
     display: block;
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 64px;
-    letter-spacing: 6px;
+    font-size: 68px;
+    letter-spacing: 8px;
     color: #fff;
-    line-height: 1;
+    line-height: 0.9;
   }
 
-  .logo-tagline {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,0.3);
+  .card-brand .city-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--cyan);
     text-transform: uppercase;
-    position: absolute;
-    bottom: 28px;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .card-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .chip {
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
   }
 
   @keyframes fadeUp {
@@ -442,314 +478,608 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* ===== MARQUEE STRIP ===== */
+  .marquee-strip {
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--red) 0%, #a01820 100%);
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee-slide 22s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .marquee-item .dot {
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+
+  @keyframes marquee-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
   /* ===== SECTION BASE ===== */
-  section { padding: 100px 5%; }
+  section { padding: 120px 5%; position: relative; z-index: 2; }
 
   .section-label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--red-light);
+    color: var(--cyan);
     margin-bottom: 16px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   .section-label::before {
     content: '';
-    width: 32px; height: 2px;
-    background: var(--red-light);
+    width: 28px; height: 1.5px;
+    background: var(--cyan);
   }
 
   .section-title {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 5vw, 64px);
-    letter-spacing: 2px;
-    line-height: 1;
+    font-size: clamp(42px, 5vw, 72px);
+    letter-spacing: 1.5px;
+    line-height: 0.95;
     margin-bottom: 20px;
   }
 
   .section-sub {
     font-size: 15px;
-    color: rgba(255,255,255,0.5);
-    line-height: 1.8;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.9;
     max-width: 560px;
   }
 
   /* ===== SOBRE ===== */
   #sobre {
-    background: linear-gradient(180deg, #0a1628 0%, #0d1f45 50%, #0a1628 100%);
-    position: relative;
+    background: linear-gradient(180deg, #04080f 0%, #060c18 60%, #04080f 100%);
   }
 
   .sobre-grid {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
+    gap: 100px;
+    align-items: start;
   }
 
   .sobre-features {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-top: 40px;
+    gap: 16px;
+    margin-top: 48px;
   }
 
   .feature-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 12px;
-    padding: 24px;
-    transition: all 0.3s;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
   }
 
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
   .feature-card:hover {
-    background: rgba(30,75,216,0.1);
-    border-color: rgba(30,75,216,0.3);
-    transform: translateY(-4px);
+    background: rgba(30,75,216,0.08);
+    border-color: rgba(30,75,216,0.25);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(30,75,216,0.15);
   }
 
   .feature-icon {
-    font-size: 28px;
-    margin-bottom: 12px;
+    font-size: 30px;
+    margin-bottom: 14px;
     display: block;
   }
 
   .feature-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+    color: #fff;
   }
 
   .feature-desc {
     font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    line-height: 1.6;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
   }
 
-  .sobre-visual {
-    position: relative;
+  .sobre-right {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
   }
 
   .address-card {
-    width: 100%;
-    background: linear-gradient(135deg, rgba(20,40,90,0.9), rgba(10,22,40,0.95));
+    background: linear-gradient(135deg, rgba(15,30,70,0.9), rgba(4,8,15,0.98));
     border: 1px solid rgba(30,75,216,0.2);
-    border-radius: 20px;
+    border-radius: 24px;
     padding: 48px;
     text-align: center;
     box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .address-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), transparent);
   }
 
   .address-icon {
-    width: 64px; height: 64px;
-    background: rgba(212,43,43,0.15);
-    border: 1px solid rgba(212,43,43,0.3);
+    width: 72px; height: 72px;
+    background: rgba(200,35,43,0.12);
+    border: 1px solid rgba(200,35,43,0.25);
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 24px;
+    animation: pulse-icon 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-icon {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200,35,43,0.2); }
+    50% { box-shadow: 0 0 0 12px rgba(200,35,43,0); }
   }
 
   .address-card h3 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 24px;
-    letter-spacing: 3px;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 8px;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
   }
 
   .address-card p {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: #fff;
-    line-height: 1.5;
-    margin-bottom: 24px;
+    line-height: 1.6;
+    margin-bottom: 20px;
   }
 
   .address-card .city {
-    font-size: 13px;
-    color: #7aa8ff;
+    font-size: 12px;
+    color: var(--cyan);
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .info-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: all 0.3s;
+  }
+
+  .info-pill:hover {
+    background: rgba(30,75,216,0.07);
+    border-color: rgba(30,75,216,0.2);
+  }
+
+  .info-pill-icon {
+    width: 50px; height: 50px;
+    background: rgba(30,75,216,0.12);
+    border: 1px solid rgba(30,75,216,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .info-pill-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .info-pill-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ===== POR QUE NÓS — nova seção ===== */
+  #porque {
+    background: #060c18;
+  }
+
+  .porque-wrap { max-width: 1280px; margin: 0 auto; }
+
+  .porque-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .porque-header .section-label {
+    justify-content: center;
+  }
+  .porque-header .section-label::before { display: none; }
+
+  .porque-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .pq-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .pq-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red), var(--cyan));
+    transform: scaleX(0);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pq-card:hover::after { transform: scaleX(1); }
+
+  .pq-card:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.12);
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  }
+
+  .pq-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .pq-icon { font-size: 40px; margin-bottom: 16px; display: block; }
+
+  .pq-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .pq-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
   }
 
   /* ===== CATEGORIAS ===== */
-  #categorias {
-    background: #080f1e;
-  }
+  #categorias { background: #04080f; }
 
   .cat-header {
-    max-width: 1200px;
-    margin: 0 auto 60px;
+    max-width: 1280px;
+    margin: 0 auto 64px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
   }
 
   .cat-grid {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
 
   .cat-card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 16px;
-    padding: 40px 32px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 44px 32px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.4s;
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
   }
 
-  .cat-card::before {
-    content: '';
+  .cat-card-glow {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(30,75,216,0.15), transparent);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px; height: 180px;
+    border-radius: 50%;
     opacity: 0;
-    transition: opacity 0.4s;
+    transition: opacity 0.45s;
+    pointer-events: none;
   }
 
-  .cat-card:hover::before { opacity: 1; }
+  .cat-card:hover .cat-card-glow { opacity: 1; }
+
+  .cat-card.blue-glow .cat-card-glow {
+    background: radial-gradient(circle, rgba(30,75,216,0.18), transparent 70%);
+  }
+
+  .cat-card.red-glow .cat-card-glow {
+    background: radial-gradient(circle, rgba(200,35,43,0.15), transparent 70%);
+  }
 
   .cat-card:hover {
-    border-color: rgba(30,75,216,0.4);
-    transform: translateY(-8px);
-    box-shadow: 0 20px 60px rgba(30,75,216,0.2);
+    transform: translateY(-10px);
   }
 
-  .cat-card.red-hover:hover {
-    border-color: rgba(212,43,43,0.4);
-    box-shadow: 0 20px 60px rgba(212,43,43,0.15);
+  .cat-card.blue-glow:hover {
+    border-color: rgba(30,75,216,0.35);
+    box-shadow: 0 24px 60px rgba(30,75,216,0.18);
   }
 
-  .cat-card.red-hover::before {
-    background: linear-gradient(135deg, rgba(212,43,43,0.1), transparent);
+  .cat-card.red-glow:hover {
+    border-color: rgba(200,35,43,0.3);
+    box-shadow: 0 24px 60px rgba(200,35,43,0.12);
   }
 
   .cat-emoji {
-    font-size: 52px;
+    font-size: 56px;
     display: block;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     position: relative;
     z-index: 1;
+    transition: transform 0.4s;
   }
+
+  .cat-card:hover .cat-emoji { transform: scale(1.15) rotate(-5deg); }
 
   .cat-name {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
     position: relative;
     z-index: 1;
+    color: #fff;
   }
 
   .cat-desc {
     font-size: 12px;
-    color: rgba(255,255,255,0.4);
-    line-height: 1.7;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
     position: relative;
     z-index: 1;
+    margin-bottom: 16px;
   }
 
   .cat-tag {
     display: inline-block;
-    margin-top: 16px;
-    padding: 4px 14px;
-    background: rgba(30,75,216,0.15);
-    border: 1px solid rgba(30,75,216,0.25);
+    padding: 5px 16px;
+    background: rgba(30,75,216,0.12);
+    border: 1px solid rgba(30,75,216,0.22);
     border-radius: 100px;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     color: #7aa8ff;
     text-transform: uppercase;
     position: relative;
     z-index: 1;
   }
 
-  /* ===== HORÁRIOS ===== */
-  #horarios {
-    background: linear-gradient(180deg, #080f1e 0%, #0d1f45 50%, #080f1e 100%);
+  /* ===== DEPOIMENTOS — nova seção ===== */
+  #depoimentos {
+    background: linear-gradient(180deg, #04080f 0%, #060c18 100%);
   }
 
-  .horarios-wrap {
-    max-width: 1200px;
-    margin: 0 auto;
+  .dep-wrap { max-width: 1280px; margin: 0 auto; }
+
+  .dep-header { margin-bottom: 64px; }
+
+  .dep-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .schedule-cards {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
 
-  .sched-card {
-    background: linear-gradient(135deg, rgba(20,40,90,0.8), rgba(10,22,40,0.9));
-    border: 1px solid rgba(30,75,216,0.2);
-    border-radius: 16px;
-    padding: 32px;
+  .dep-card {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.4s;
+    position: relative;
+  }
+
+  .dep-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px; right: 28px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: rgba(0,212,255,0.1);
+    line-height: 1;
+  }
+
+  .dep-card:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(0,212,255,0.15);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  .dep-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+
+  .dep-stars span { color: var(--gold); font-size: 14px; }
+
+  .dep-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .dep-author {
     display: flex;
     align-items: center;
-    gap: 24px;
-    transition: all 0.3s;
+    gap: 14px;
   }
+
+  .dep-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(30,75,216,0.4);
+  }
+
+  .dep-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .dep-role {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+
+  /* ===== HORÁRIOS ===== */
+  #horarios {
+    background: #060c18;
+  }
+
+  .horarios-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .schedule-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .sched-card {
+    background: linear-gradient(135deg, rgba(15,30,70,0.7), rgba(4,8,15,0.9));
+    border: 1px solid rgba(30,75,216,0.15);
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sched-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--blue-mid), var(--cyan));
+    border-radius: 2px 0 0 2px;
+  }
+
+  .sched-card.closed-card::before { background: rgba(255,255,255,0.08); }
 
   .sched-card:hover {
-    border-color: rgba(30,75,216,0.4);
-    box-shadow: 0 12px 40px rgba(30,75,216,0.15);
+    border-color: rgba(30,75,216,0.3);
+    box-shadow: 0 12px 40px rgba(30,75,216,0.12);
+    transform: translateX(6px);
   }
 
-  .sched-day {
-    min-width: 100px;
-  }
+  .sched-day { min-width: 110px; }
 
-  .sched-day .day-label {
-    font-size: 11px;
+  .day-label {
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.3);
     text-transform: uppercase;
     margin-bottom: 4px;
   }
 
-  .sched-day .day-name {
+  .day-name {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
+    font-size: 26px;
     letter-spacing: 1px;
     color: #fff;
   }
 
   .sched-divider {
     width: 1px;
-    height: 60px;
-    background: rgba(255,255,255,0.08);
+    height: 50px;
+    background: rgba(255,255,255,0.06);
   }
 
-  .sched-times {
-    flex: 1;
-  }
+  .sched-times { flex: 1; }
 
   .time-row {
     display: flex;
@@ -757,35 +1087,30 @@
     gap: 12px;
     margin-bottom: 8px;
   }
-
   .time-row:last-child { margin-bottom: 0; }
 
   .time-dot {
-    width: 6px; height: 6px;
+    width: 5px; height: 5px;
     border-radius: 50%;
-    background: var(--red-light);
+    background: var(--cyan);
     flex-shrink: 0;
   }
 
   .time-range {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #fff;
     letter-spacing: 0.5px;
   }
 
-  .closed-card {
-    background: rgba(255,255,255,0.02);
-    border-color: rgba(255,255,255,0.05);
-  }
-
-  .closed-card .day-name { color: rgba(255,255,255,0.3); }
+  .closed-card { opacity: 0.5; }
+  .closed-card .day-name { color: rgba(255,255,255,0.4); }
 
   .closed-badge {
-    background: rgba(212,43,43,0.1);
-    border: 1px solid rgba(212,43,43,0.2);
+    background: rgba(200,35,43,0.1);
+    border: 1px solid rgba(200,35,43,0.2);
     border-radius: 100px;
-    padding: 6px 16px;
+    padding: 6px 18px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -793,79 +1118,58 @@
     text-transform: uppercase;
   }
 
-  /* WhatsApp floating */
-  .whatsapp-float {
-    position: fixed;
-    bottom: 32px; right: 32px;
-    z-index: 999;
-    width: 60px; height: 60px;
-    background: #25d366;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
-    cursor: pointer;
-    transition: all 0.3s;
-    text-decoration: none;
-  }
-
-  .whatsapp-float:hover {
-    transform: scale(1.1);
-    box-shadow: 0 12px 40px rgba(37,211,102,0.5);
-  }
-
-  .whatsapp-float svg {
-    width: 32px; height: 32px;
-    fill: white;
-  }
-
   /* ===== CONTATO ===== */
-  #contato {
-    background: #0a1628;
-  }
+  #contato { background: #04080f; }
 
   .contato-wrap {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 80px;
-    align-items: center;
+    align-items: start;
   }
 
   .contato-info {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    margin-top: 40px;
+    gap: 20px;
+    margin-top: 48px;
   }
 
   .info-item {
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+
+  .info-item:hover {
+    background: rgba(30,75,216,0.07);
+    border-color: rgba(30,75,216,0.2);
   }
 
   .info-icon {
-    width: 48px; height: 48px;
+    width: 50px; height: 50px;
     background: rgba(30,75,216,0.1);
     border: 1px solid rgba(30,75,216,0.2);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
     flex-shrink: 0;
   }
 
   .info-text .label {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
     text-transform: uppercase;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
 
   .info-text .value {
@@ -876,99 +1180,199 @@
   }
 
   .contact-form {
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.025);
     border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 20px;
-    padding: 48px;
+    border-radius: 24px;
+    padding: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-form::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), transparent);
   }
 
   .contact-form h3 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
+    font-size: 36px;
     letter-spacing: 2px;
     margin-bottom: 8px;
   }
 
-  .contact-form p {
+  .contact-form > p {
     font-size: 13px;
-    color: rgba(255,255,255,0.4);
-    margin-bottom: 32px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 36px;
   }
 
-  .form-group {
-    margin-bottom: 20px;
-  }
+  .form-group { margin-bottom: 20px; }
 
   .form-group label {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
-    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4);
     text-transform: uppercase;
     margin-bottom: 8px;
   }
 
   .form-group input,
-  .form-group textarea {
+  .form-group textarea,
+  .form-group select {
     width: 100%;
     background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
     padding: 14px 18px;
     font-size: 14px;
     color: #fff;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Outfit', sans-serif;
     outline: none;
-    transition: border-color 0.3s;
+    transition: all 0.3s;
+    appearance: none;
   }
+
+  .form-group select option { background: #060c18; }
 
   .form-group input::placeholder,
   .form-group textarea::placeholder {
-    color: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.18);
   }
 
   .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: rgba(30,75,216,0.5);
-    background: rgba(30,75,216,0.05);
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: rgba(0,212,255,0.35);
+    background: rgba(0,212,255,0.04);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.06);
   }
 
-  .form-group textarea { height: 100px; resize: none; }
+  .form-group textarea { height: 110px; resize: none; }
 
   .form-submit {
     width: 100%;
-    background: var(--red);
+    background: linear-gradient(135deg, #25d366, #1da851);
     color: #fff;
     border: none;
-    padding: 16px;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s;
-    font-family: 'Montserrat', sans-serif;
-    box-shadow: 0 8px 30px rgba(212,43,43,0.3);
+    font-family: 'Outfit', sans-serif;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
     margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
 
   .form-submit:hover {
-    background: var(--red-light);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(37,211,102,0.4);
   }
 
   /* ===== FOOTER ===== */
   footer {
-    background: #060d1a;
-    padding: 48px 5%;
-    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #020508;
+    padding: 60px 5% 0;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+    z-index: 2;
   }
 
-  .footer-inner {
-    max-width: 1200px;
+  .footer-main {
+    max-width: 1280px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-brand .nav-logo { margin-bottom: 20px; }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.9;
+    margin-bottom: 28px;
+    max-width: 280px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-btn {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s;
+  }
+
+  .social-btn:hover {
+    background: rgba(30,75,216,0.15);
+    border-color: rgba(30,75,216,0.3);
+    transform: translateY(-3px);
+  }
+
+  .footer-col h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-links a::before {
+    content: '→';
+    color: var(--cyan);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.3s;
+    font-size: 11px;
+  }
+
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+  .footer-links a:hover::before { opacity: 1; transform: translateX(0); }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -977,97 +1381,150 @@
 
   .footer-copy {
     font-size: 12px;
-    color: rgba(255,255,255,0.3);
-    line-height: 1.6;
+    color: rgba(255,255,255,0.2);
   }
 
-  .footer-copy strong { color: rgba(255,255,255,0.6); }
+  .footer-copy strong { color: rgba(255,255,255,0.45); }
+
+  .footer-dev {
+    font-size: 11px;
+    color: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-dev span {
+    color: var(--cyan);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-dev .dev-dot {
+    width: 4px; height: 4px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse-cyan 2s infinite;
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 999;
+    width: 62px; height: 62px;
+    background: linear-gradient(135deg, #25d366, #1da851);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.45);
+    cursor: pointer;
+    transition: all 0.35s;
+    text-decoration: none;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.12) rotate(-5deg);
+    box-shadow: 0 14px 40px rgba(37,211,102,0.55);
+  }
+
+  .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
 
   /* ===== SCROLL ANIMATION ===== */
   .reveal {
     opacity: 0;
     transform: translateY(40px);
-    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
   /* ===== MOBILE ===== */
+  @media (max-width: 1024px) {
+    .porque-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
   @media (max-width: 900px) {
     .hero-content,
     .sobre-grid,
     .horarios-wrap,
-    .contato-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .contato-wrap { grid-template-columns: 1fr; gap: 48px; }
 
     .cat-grid { grid-template-columns: 1fr 1fr; }
-
+    .dep-grid { grid-template-columns: 1fr; }
     .cat-header { flex-direction: column; gap: 20px; align-items: flex-start; }
-
     .nav-links { display: none; }
-
-    .hero-title { font-size: 52px; }
-
+    .hero-title { font-size: 60px; }
     .hero-right { display: none; }
-
     .sobre-features { grid-template-columns: 1fr; }
-
     .footer-inner { flex-direction: column; text-align: center; }
+    .footer-main { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
   }
 
   @media (max-width: 600px) {
     .cat-grid { grid-template-columns: 1fr; }
-    section { padding: 72px 5%; }
+    .porque-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 5%; }
     .hero-buttons { flex-direction: column; }
+    .hero-stats { gap: 24px; }
   }
 </style>
 </head>
 <body>
 
-<a href="https://wa.me/5598987477171" class="whatsapp-float" title="Fale conosco" target="_blank">
+<!-- Canvas partículas -->
+<canvas id="bg-canvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/5598987477171" class="whatsapp-float" title="Fale conosco no WhatsApp" target="_blank">
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
   </svg>
 </a>
 
-<nav>
-  <div class="nav-logo">
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
     <div class="diamond"><span>DL</span></div>
     <h2>DISTRIBUIDORA <span>LIMA</span></h2>
-  </div>
+  </a>
   <ul class="nav-links">
     <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#porque">Por que Nós</a></li>
     <li><a href="#categorias">Produtos</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
     <li><a href="#horarios">Horários</a></li>
     <li><a href="#contato" class="nav-cta">Contato</a></li>
   </ul>
 </nav>
 
+<!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-shapes">
-    <div class="shape-1"></div>
-    <div class="shape-2"></div>
-    <div class="shape-diamond"></div>
-  </div>
+  <div class="hero-mesh"></div>
   <div class="hero-content">
     <div class="hero-left">
-      <div class="hero-badge">✦ Distribuidora de Descartáveis</div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Distribuidora de Descartáveis — Viana, MA
+      </div>
       <h1 class="hero-title">
-        QUALIDADE<br>
-        <span class="accent">E VARIEDADE</span><br>
-        <span class="blue-accent">QUE SERVE</span><br>
-        VOCÊ MELHOR
+        A MELHOR<br>
+        <span class="line-red">DISTRIBUIÇÃO</span><br>
+        <span class="line-cyan">DO MARANHÃO</span>
       </h1>
       <p class="hero-sub">
-        A Distribuidora Lima oferece descartáveis de alta qualidade para empresas, restaurantes, eventos e muito mais. Atendemos Viana-MA e região com agilidade e confiança.
+        Descartáveis de alta qualidade para restaurantes, lanchonetes, eventos, empresas e consumidores. Atendemos Viana-MA e toda a região com preços competitivos, estoque amplo e entrega ágil.
       </p>
       <div class="hero-buttons">
         <a href="#categorias" class="btn-primary">Ver Produtos</a>
-        <a href="#contato" class="btn-secondary">Falar Conosco</a>
+        <a href="https://wa.me/5598987477171" class="btn-secondary" target="_blank">💬 Falar no WhatsApp</a>
       </div>
       <div class="hero-stats">
         <div class="stat-item">
@@ -1075,130 +1532,283 @@
           <div class="stat-label">Clientes Ativos</div>
         </div>
         <div class="stat-item">
-          <div class="stat-number">+<span>100</span></div>
+          <div class="stat-number">+<span>200</span></div>
           <div class="stat-label">Produtos</div>
         </div>
         <div class="stat-item">
           <div class="stat-number"><span>5</span>★</div>
           <div class="stat-label">Avaliação</div>
         </div>
+        <div class="stat-item">
+          <div class="stat-number"><span>7</span>+</div>
+          <div class="stat-label">Anos no Mercado</div>
+        </div>
       </div>
     </div>
     <div class="hero-right">
-      <div class="logo-showcase">
-        <div class="logo-diamond-large"><span>DL</span></div>
-        <div class="logo-text-large">
-          <span class="dist">Distribuidora</span>
-          <span class="lima">LIMA</span>
+      <div class="hero-card-3d">
+        <div class="card-face">
+          <div class="card-glow-bot"></div>
+          <div class="logo-diamond-xl"><span>DL</span></div>
+          <div class="card-brand">
+            <span class="dist-label">Distribuidora</span>
+            <span class="lima-label">LIMA</span>
+            <span class="city-label">Viana · Maranhão</span>
+          </div>
+          <div class="card-chips">
+            <span class="chip">Atacado</span>
+            <span class="chip">Varejo</span>
+            <span class="chip">Delivery</span>
+            <span class="chip">Eventos</span>
+          </div>
         </div>
-        <div class="logo-tagline">Viana — Maranhão</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">COPOS DESCARTÁVEIS <span class="dot"></span></span>
+    <span class="marquee-item">PRATOS E BANDEJAS <span class="dot"></span></span>
+    <span class="marquee-item">TALHERES <span class="dot"></span></span>
+    <span class="marquee-item">EMBALAGENS PARA DELIVERY <span class="dot"></span></span>
+    <span class="marquee-item">SACOLAS E SACOS <span class="dot"></span></span>
+    <span class="marquee-item">PAPEL TOALHA E GUARDANAPOS <span class="dot"></span></span>
+    <span class="marquee-item">MARMITAS E POTES <span class="dot"></span></span>
+    <span class="marquee-item">CAIXAS E CAIXINHAS <span class="dot"></span></span>
+    <span class="marquee-item">COPOS DESCARTÁVEIS <span class="dot"></span></span>
+    <span class="marquee-item">PRATOS E BANDEJAS <span class="dot"></span></span>
+    <span class="marquee-item">TALHERES <span class="dot"></span></span>
+    <span class="marquee-item">EMBALAGENS PARA DELIVERY <span class="dot"></span></span>
+    <span class="marquee-item">SACOLAS E SACOS <span class="dot"></span></span>
+    <span class="marquee-item">PAPEL TOALHA E GUARDANAPOS <span class="dot"></span></span>
+    <span class="marquee-item">MARMITAS E POTES <span class="dot"></span></span>
+    <span class="marquee-item">CAIXAS E CAIXINHAS <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- SOBRE -->
 <section id="sobre">
   <div class="sobre-grid">
     <div class="reveal">
       <div class="section-label">Quem Somos</div>
       <h2 class="section-title">REFERÊNCIA EM DESCARTÁVEIS NA REGIÃO</h2>
       <p class="section-sub">
-        Há anos a Distribuidora Lima atende clientes em Viana e toda a região com produtos descartáveis de alta qualidade, variedade de marcas e preços competitivos.
+        Há mais de 7 anos a Distribuidora Lima serve Viana-MA e municípios vizinhos com os melhores produtos descartáveis do mercado. Trabalhamos tanto no atacado quanto no varejo, atendendo desde o consumidor final até grandes estabelecimentos comerciais.
+      </p>
+      <p class="section-sub" style="margin-top: 16px;">
+        Nossa missão é simples: oferecer qualidade, variedade e preço justo, com um atendimento que valoriza cada cliente. Seja você dono de restaurante, organizador de eventos ou simplesmente alguém que precisa de descartáveis de qualidade — a Distribuidora Lima é o seu parceiro certo.
       </p>
       <div class="sobre-features">
         <div class="feature-card">
           <span class="feature-icon">🏷️</span>
           <div class="feature-title">Melhores Preços</div>
-          <div class="feature-desc">Trabalhamos com os melhores preços do mercado regional.</div>
+          <div class="feature-desc">Negociamos diretamente com fabricantes para garantir o melhor custo-benefício da região.</div>
         </div>
         <div class="feature-card">
           <span class="feature-icon">📦</span>
           <div class="feature-title">Estoque Amplo</div>
-          <div class="feature-desc">Grande variedade de produtos sempre disponíveis.</div>
+          <div class="feature-desc">Mais de 200 produtos sempre disponíveis. Do básico ao especializado.</div>
         </div>
         <div class="feature-card">
           <span class="feature-icon">🤝</span>
-          <div class="feature-title">Atendimento</div>
-          <div class="feature-desc">Equipe dedicada e pronta para ajudar cada cliente.</div>
+          <div class="feature-title">Atendimento Humano</div>
+          <div class="feature-desc">Equipe atenciosa, prontos para tirar dúvidas e ajudar na escolha certa.</div>
         </div>
         <div class="feature-card">
           <span class="feature-icon">🚚</span>
           <div class="feature-title">Entrega Rápida</div>
-          <div class="feature-desc">Entregamos com agilidade para a sua comodidade.</div>
+          <div class="feature-desc">Entregamos com agilidade em Viana e municípios próximos da região.</div>
         </div>
       </div>
     </div>
-    <div class="sobre-visual reveal">
+    <div class="sobre-right reveal delay-2">
       <div class="address-card">
         <div class="address-icon">📍</div>
-        <h3>Nosso Endereço</h3>
+        <h3>Nossa Loja Física</h3>
         <p>Rua Antônio Serafim,<br>nº 649, Bairro Barreirinha</p>
         <span class="city">Viana — Maranhão</span>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-icon">📞</div>
+        <div>
+          <div class="info-pill-label">Telefone / WhatsApp</div>
+          <div class="info-pill-value">(98) 98747-7171</div>
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-icon">🕐</div>
+        <div>
+          <div class="info-pill-label">Horário de Funcionamento</div>
+          <div class="info-pill-value">Seg–Sáb: 07h30 às 18h</div>
+        </div>
+      </div>
+      <div class="info-pill">
+        <div class="info-pill-icon">🏪</div>
+        <div>
+          <div class="info-pill-label">Modalidades de Atendimento</div>
+          <div class="info-pill-value">Atacado · Varejo · Delivery</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- POR QUE NÓS -->
+<section id="porque">
+  <div class="porque-wrap">
+    <div class="porque-header reveal">
+      <div class="section-label">Diferenciais</div>
+      <h2 class="section-title">POR QUE ESCOLHER<br>A DISTRIBUIDORA LIMA?</h2>
+    </div>
+    <div class="porque-grid">
+      <div class="pq-card reveal delay-1">
+        <span class="pq-icon">⚡</span>
+        <div class="pq-title">Agilidade no Atendimento</div>
+        <div class="pq-desc">Pedidos processados rapidamente. Você não fica esperando — na loja ou via WhatsApp, respondemos de imediato.</div>
+      </div>
+      <div class="pq-card reveal delay-2">
+        <span class="pq-icon">💰</span>
+        <div class="pq-title">Preço Competitivo</div>
+        <div class="pq-desc">Negociamos diretamente com distribuidores e repassamos a economia para você. Menor preço da região.</div>
+      </div>
+      <div class="pq-card reveal delay-1">
+        <span class="pq-icon">✅</span>
+        <div class="pq-title">Qualidade Garantida</div>
+        <div class="pq-desc">Trabalhamos apenas com marcas confiáveis e produtos que passam pelo nosso controle de qualidade rigoroso.</div>
+      </div>
+      <div class="pq-card reveal delay-2">
+        <span class="pq-icon">🔄</span>
+        <div class="pq-title">Reposição Constante</div>
+        <div class="pq-desc">Estoque renovado regularmente. Você sempre encontra o produto que precisa, na quantidade certa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
 <section id="categorias">
   <div class="cat-header reveal">
     <div>
-      <div class="section-label">Nossos Produtos</div>
+      <div class="section-label">Nosso Catálogo</div>
       <h2 class="section-title">CATEGORIAS EM DESTAQUE</h2>
     </div>
-    <p style="font-size:13px; color:rgba(255,255,255,0.4); max-width:300px; text-align:right;">
-      Conheça as principais categorias de descartáveis que trabalhamos
+    <p style="font-size:13px; color:rgba(255,255,255,0.3); max-width:280px; text-align:right; line-height:1.7;">
+      Tudo o que você precisa em descartáveis em um só lugar
     </p>
   </div>
   <div class="cat-grid">
-    <div class="cat-card reveal">
+    <div class="cat-card blue-glow reveal delay-1">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">🥤</span>
       <div class="cat-name">Copos e Xícaras</div>
-      <p class="cat-desc">Copos descartáveis de todos os tamanhos para água, suco, café e mais.</p>
+      <p class="cat-desc">Copos descartáveis de todos os tamanhos — 50ml, 100ml, 200ml, 300ml, 500ml — para água, suco, café, refrigerante e muito mais.</p>
       <span class="cat-tag">Varejo & Atacado</span>
     </div>
-    <div class="cat-card red-hover reveal">
+    <div class="cat-card red-glow reveal delay-2">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">🍽️</span>
       <div class="cat-name">Pratos e Bandejas</div>
-      <p class="cat-desc">Pratos e bandejas descartáveis ideais para festas, eventos e estabelecimentos.</p>
+      <p class="cat-desc">Pratos e bandejas descartáveis ideais para restaurantes, festas, buffets e food service. Várias capacidades e formatos disponíveis.</p>
       <span class="cat-tag">Alta Qualidade</span>
     </div>
-    <div class="cat-card reveal">
+    <div class="cat-card blue-glow reveal delay-3">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">🥄</span>
       <div class="cat-name">Talheres</div>
-      <p class="cat-desc">Garfos, facas, colheres e kits completos descartáveis para todas as ocasiões.</p>
+      <p class="cat-desc">Garfos, facas, colheres e kits completos descartáveis para todas as ocasiões. Modelos leve e robusto disponíveis.</p>
       <span class="cat-tag">Vários Modelos</span>
     </div>
-    <div class="cat-card red-hover reveal">
+    <div class="cat-card red-glow reveal delay-1">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">🛍️</span>
       <div class="cat-name">Sacolas e Sacos</div>
-      <p class="cat-desc">Sacolas plásticas, sacos de lixo e embalagens para todos os fins.</p>
+      <p class="cat-desc">Sacolas plásticas para compras, sacos de lixo e embalagens para todo tipo de uso. Todos os tamanhos e espessuras.</p>
       <span class="cat-tag">Todos os Tamanhos</span>
     </div>
-    <div class="cat-card reveal">
+    <div class="cat-card blue-glow reveal delay-2">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">🧻</span>
       <div class="cat-name">Papel e Higiene</div>
-      <p class="cat-desc">Papel toalha, guardanapos, papel higiênico e produtos de limpeza descartáveis.</p>
+      <p class="cat-desc">Papel toalha, guardanapos, papel higiênico, toalha de mão e produtos descartáveis para higiene pessoal e limpeza.</p>
       <span class="cat-tag">Atacarejo</span>
     </div>
-    <div class="cat-card red-hover reveal">
+    <div class="cat-card red-glow reveal delay-3">
+      <div class="cat-card-glow"></div>
       <span class="cat-emoji">📦</span>
-      <div class="cat-name">Embalagens</div>
-      <p class="cat-desc">Marmitas, caixas, potes e embalagens para delivery e food service.</p>
+      <div class="cat-name">Embalagens & Delivery</div>
+      <p class="cat-desc">Marmitas em alumínio e isopor, caixas de pizza, potes com tampa, embalagens para delivery e todo o segmento food service.</p>
       <span class="cat-tag">Food Service</span>
     </div>
   </div>
 </section>
 
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="dep-wrap">
+    <div class="dep-header reveal">
+      <div class="section-label">Depoimentos</div>
+      <h2 class="section-title">O QUE NOSSOS CLIENTES<br>DIZEM SOBRE NÓS</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal delay-1">
+        <div class="dep-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="dep-text">Compro semanalmente para o meu restaurante e sempre encontro tudo o que preciso. Os preços são ótimos e o atendimento é excelente. Recomendo muito!</p>
+        <div class="dep-author">
+          <div class="dep-avatar">MF</div>
+          <div>
+            <div class="dep-name">Maria Fernanda</div>
+            <div class="dep-role">Proprietária de Restaurante</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal delay-2">
+        <div class="dep-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="dep-text">Sempre que preciso organizar eventos na cidade, venho aqui buscar os descartáveis. A variedade é enorme e entregam rápido. Parceiros de confiança!</p>
+        <div class="dep-author">
+          <div class="dep-avatar">RS</div>
+          <div>
+            <div class="dep-name">Roberto Sousa</div>
+            <div class="dep-role">Organizador de Eventos</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal delay-3">
+        <div class="dep-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="dep-text">Melhor distribuidora da região sem dúvida. Preços justos, produto de qualidade e o pessoal é muito prestativo. Minha lanchonete depende deles toda semana!</p>
+        <div class="dep-author">
+          <div class="dep-avatar">AO</div>
+          <div>
+            <div class="dep-name">Ana Oliveira</div>
+            <div class="dep-role">Proprietária de Lanchonete</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS -->
 <section id="horarios">
   <div class="horarios-wrap">
     <div class="reveal">
       <div class="section-label">Funcionamento</div>
       <h2 class="section-title">QUANDO ESTAMOS ABERTOS</h2>
       <p class="section-sub">
-        Confira abaixo nossos horários de atendimento. Estamos prontos para recebê-lo de segunda a sábado!
+        Confira nossos horários de atendimento. Estamos prontos para recebê-lo de segunda a sábado, na loja física ou via WhatsApp.
       </p>
+      <div style="margin-top: 40px;">
+        <p style="font-size:13px; color:rgba(255,255,255,0.35); line-height:1.9;">
+          Também realizamos atendimentos pelo WhatsApp fora do horário comercial para pedidos agendados. Entre em contato e combinamos!
+        </p>
+        <a href="https://wa.me/5598987477171" class="btn-primary" style="display: inline-flex; margin-top: 28px; align-items: center; gap: 10px;" target="_blank">
+          💬 Agendar Pedido
+        </a>
+      </div>
     </div>
-    <div class="schedule-cards reveal">
+    <div class="schedule-cards reveal delay-2">
       <div class="sched-card">
         <div class="sched-day">
           <div class="day-label">Período</div>
@@ -1247,16 +1857,20 @@
   </div>
 </section>
 
+<!-- CONTATO -->
 <section id="contato">
   <div class="contato-wrap">
     <div class="reveal">
       <div class="section-label">Entre em Contato</div>
-      <h2 class="section-title">FALE COM A GENTE</h2>
+      <h2 class="section-title">FALE COM<br>A GENTE</h2>
+      <p class="section-sub" style="margin-bottom: 0;">
+        Estamos prontos para atender sua demanda, seja para compra no varejo, atacado ou para tirar dúvidas sobre nossos produtos.
+      </p>
       <div class="contato-info">
         <div class="info-item">
           <div class="info-icon">📞</div>
           <div class="info-text">
-            <div class="label">Telefone</div>
+            <div class="label">Telefone / WhatsApp</div>
             <div class="value">(98) 98747-7171</div>
           </div>
         </div>
@@ -1267,51 +1881,218 @@
             <div class="value">Rua Antônio Serafim, 649, Barreirinha, Viana-MA</div>
           </div>
         </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <div class="label">Horário</div>
+            <div class="value">Seg–Sex: 07h30–12h / 14h–18h<br>Sáb: 07h30–12h / 14h–17h</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🚚</div>
+          <div class="info-text">
+            <div class="label">Entrega</div>
+            <div class="value">Viana e municípios da região</div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="contact-form reveal">
+    <div class="contact-form reveal delay-2">
       <h3>Envie uma mensagem</h3>
-      <p>Retornaremos o mais breve possível.</p>
-      <form>
-        <div class="form-group">
-          <label>Nome</label>
-          <input type="text" placeholder="Seu nome completo">
-        </div>
-        <div class="form-group">
-          <label>Mensagem</label>
-          <textarea placeholder="Como podemos ajudar?"></textarea>
-        </div>
-        <button type="submit" class="form-submit">Enviar via WhatsApp</button>
-      </form>
+      <p>Preencha o formulário e falaremos com você pelo WhatsApp.</p>
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="inp-nome" placeholder="Seu nome completo">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Interesse</label>
+        <select id="inp-tipo">
+          <option value="">Selecione...</option>
+          <option>Compra no Varejo</option>
+          <option>Compra no Atacado</option>
+          <option>Pedido para Evento</option>
+          <option>Orçamento</option>
+          <option>Dúvida sobre Produto</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea id="inp-msg" placeholder="Descreva o que você precisa..."></textarea>
+      </div>
+      <button class="form-submit" onclick="enviarWpp()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Enviar via WhatsApp
+      </button>
     </div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo" style="text-decoration:none;">
+        <div class="diamond"><span>DL</span></div>
+        <h2 style="font-size:18px; font-family: 'Bebas Neue', sans-serif; letter-spacing:2px;">DISTRIBUIDORA <span style="color: var(--red-light);">LIMA</span></h2>
+      </a>
+      <p class="footer-tagline">
+        Sua distribuidora de confiança em Viana-MA. Descartáveis de qualidade para restaurantes, lanchonetes, eventos e muito mais.
+      </p>
+      <div class="footer-social">
+        <a href="https://wa.me/5598987477171" class="social-btn" target="_blank" title="WhatsApp">💬</a>
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="Facebook">👍</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul class="footer-links">
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#porque">Por que Nós</a></li>
+        <li><a href="#categorias">Produtos</a></li>
+        <li><a href="#depoimentos">Avaliações</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Produtos</h4>
+      <ul class="footer-links">
+        <li><a href="#categorias">Copos Descartáveis</a></li>
+        <li><a href="#categorias">Pratos e Bandejas</a></li>
+        <li><a href="#categorias">Talheres</a></li>
+        <li><a href="#categorias">Sacolas e Sacos</a></li>
+        <li><a href="#categorias">Papel e Higiene</a></li>
+        <li><a href="#categorias">Embalagens Delivery</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/5598987477171" target="_blank">(98) 98747-7171</a></li>
+        <li><a href="#contato">Rua Antônio Serafim, 649</a></li>
+        <li><a href="#contato">Barreirinha, Viana-MA</a></li>
+        <li><a href="#horarios">Seg–Sex: 07h30–18h</a></li>
+        <li><a href="#horarios">Sáb: 07h30–17h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
     <div class="footer-copy">
       © 2026 <strong>Distribuidora Lima</strong>. Todos os direitos reservados.
     </div>
-    <div class="nav-logo" style="opacity: 0.5; scale: 0.8;">
-      <div class="diamond"><span>DL</span></div>
-      <h2 style="font-size: 16px;">DISTRIBUIDORA <span>LIMA</span></h2>
+    <div class="footer-dev">
+      <span class="dev-dot"></span>
+      Desenvolvido por <span>Phael Nunes</span>
     </div>
   </div>
 </footer>
 
 <script>
-  // Animação de revelação ao scroll
+  // ===== CANVAS PARTÍCULAS =====
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.3;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = (Math.random() - 0.5) * 0.3;
+      this.life = Math.random();
+      this.color = Math.random() > 0.6
+        ? `rgba(0,212,255,`
+        : Math.random() > 0.5
+          ? `rgba(30,75,216,`
+          : `rgba(200,35,43,`;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.life -= 0.0008;
+      if (this.life <= 0 || this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.color + Math.min(this.life * 0.6, 0.35) + ')';
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 140; i++) particles.push(new Particle());
+
+  // Linhas entre partículas próximas
+  function drawLines() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const alpha = (1 - dist / 120) * 0.06;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(30,75,216,${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawLines();
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // ===== CURSOR GLOW =====
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // ===== NAVBAR SCROLL =====
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== REVEAL SCROLL =====
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
 
-  document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-  });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== WHATSAPP FORM =====
+  function enviarWpp() {
+    const nome = document.getElementById('inp-nome').value.trim();
+    const tipo = document.getElementById('inp-tipo').value;
+    const msg = document.getElementById('inp-msg').value.trim();
+    if (!nome) { alert('Por favor, informe seu nome.'); return; }
+    const texto = `Olá! Meu nome é *${nome}*.%0A${tipo ? `Interesse: *${tipo}*.%0A` : ''}${msg ? `Mensagem: ${msg}` : ''}`;
+    window.open(`https://wa.me/5598987477171?text=${texto}`, '_blank');
+  }
 </script>
 
 </body>
